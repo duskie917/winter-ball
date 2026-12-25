@@ -42,27 +42,45 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <canvas id="fx"></canvas>
 <main id="app">
   <div class="stage">
-    <svg id="face" viewBox="0 0 300 330" role="img" aria-label="Персонаж, у которого меняется настроение">
+    <svg id="face" viewBox="0 -8 300 338" role="img" aria-label="Персонаж, у которого меняется настроение">
       <defs><clipPath id="cl"><ellipse id="cle" cx="118" cy="152" rx="15" ry="13"/></clipPath><clipPath id="cr"><ellipse id="cre" cx="182" cy="152" rx="15" ry="13"/></clipPath></defs>
       <g id="stink" fill="none" stroke="#9be22b" stroke-width="3" stroke-linecap="round"></g>
       <g id="char">
-        <path d="M30 330C30 268 78 236 150 236S270 268 270 330Z" fill="#1b2030" stroke="#2f3756" stroke-width="2"/>
-        <path d="M128 240c4 34 10 52 10 70M172 240c-4 34-10 52-10 70" stroke="#3a4266" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <rect x="132" y="200" width="36" height="44" rx="10" fill="#e2b18d"/>
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde6d4"/><stop offset="1" stop-color="#f3c7a9"/></linearGradient>
+          <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e0d6"/><stop offset="1" stop-color="#bdb5a8"/></linearGradient>
+          <linearGradient id="hairg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2630"/><stop offset="1" stop-color="#111017"/></linearGradient>
+          <radialGradient id="cheek"><stop offset="0" stop-color="#ff7b9c" stop-opacity="1"/><stop offset="1" stop-color="#ff7b9c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M40 330C40 272 84 242 150 242S260 272 260 330Z" fill="url(#knit)"/>
+        <path d="M70 330c2-34 14-56 36-70M230 330c-2-34-14-56-36-70M104 300c10 8 20 12 30 12M196 300c-10 8-20 12-30 12" stroke="#a59d90" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+        <rect x="134" y="200" width="32" height="46" rx="12" fill="#efc0a2"/>
+        <path d="M134 218c10 12 22 12 32 0v-10h-32z" fill="#d9a584" opacity=".55"/>
+        <path d="M116 244C122 262 178 262 184 244C178 234 122 234 116 244Z" fill="#cfc8bb" stroke="#a59d90" stroke-width="1.5"/>
+        <path d="M122 247c8 14 48 14 56 0M126 251c8 10 40 10 48 0" stroke="#b3ab9e" stroke-width="1.4" fill="none" opacity=".8"/>
+        <path d="M130 252Q150 284 170 252" stroke="#dfe6f2" stroke-width="1.6" fill="none"/><circle cx="150" cy="272" r="3.4" fill="#eef2fb" stroke="#9aa6c0" stroke-width=".8"/>
         <g id="head">
-          <ellipse cx="84" cy="158" rx="11" ry="14" fill="#f1c4a2"/><ellipse cx="216" cy="158" rx="11" ry="14" fill="#f1c4a2"/>
-          <ellipse cx="150" cy="150" rx="68" ry="74" fill="#f6cfae"/>
-          <ellipse id="bl" cx="106" cy="178" rx="14" ry="8" fill="#ff6f91" opacity="0"/><ellipse id="br" cx="194" cy="178" rx="14" ry="8" fill="#ff6f91" opacity="0"/>
-          <path d="M80 142C70 70 116 46 152 46S232 70 220 142C214 114 200 98 180 94C168 108 134 108 118 92C98 100 86 118 80 142Z" fill="#0c0e15"/>
-          <path d="M112 92c12 4 28 4 40-6M152 86c14 8 30 8 40 4" stroke="#262b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <g id="bwl"><line x1="-17" y1="0" x2="17" y2="0" stroke="#0c0e15" stroke-width="5" stroke-linecap="round"/></g>
-          <g id="bwr"><line x1="-17" y1="0" x2="17" y2="0" stroke="#0c0e15" stroke-width="5" stroke-linecap="round"/></g>
+          <path d="M72 170C56 92 98 32 150 32S244 92 228 170C226 150 222 128 214 116L86 116C78 128 74 150 72 170Z" fill="url(#hairg)"/>
+          <ellipse cx="85" cy="158" rx="9" ry="13" fill="#f3c5a6"/><ellipse cx="215" cy="158" rx="9" ry="13" fill="#f3c5a6"/>
+          <path d="M84 138C84 100 112 76 150 76S216 100 216 138C216 176 198 212 170 224C160 228 140 228 130 224C102 212 84 176 84 138Z" fill="url(#skin)"/>
+          <ellipse cx="150" cy="226" rx="26" ry="5" fill="#d9a584" opacity=".18"/>
+          <ellipse id="bl" cx="108" cy="176" rx="17" ry="10" fill="url(#cheek)" opacity="0"/><ellipse id="br" cx="192" cy="176" rx="17" ry="10" fill="url(#cheek)" opacity="0"/>
+          <path d="M112 100C124 96 140 94 150 90C146 104 130 116 116 122C112 116 110 108 112 100Z" fill="#c99a7c" opacity=".14"/>
+          <g id="bwl"><path d="M-16 1.5Q0 -3.5 16 0Q0 1 -16 3Z" fill="#17151c" stroke="#17151c" stroke-width="2.6" stroke-linejoin="round"/></g>
+          <g id="bwr"><path d="M-16 0Q0 -3.5 16 1.5Q0 1 -16 3Z" fill="#17151c" stroke="#17151c" stroke-width="2.6" stroke-linejoin="round"/></g>
           <g id="eyeL"></g><g id="eyeR"></g>
-          <path d="M150 156c-3 10-6 16-2 18 3 1 7 1 8 0" stroke="#d9a07a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M150 162c-2 7-4 11-1.5 12.5 2 1 5 1 6 0" stroke="#d29c7b" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
           <path id="teeth" d="" fill="#fff" opacity="0"/>
-          <path id="mouth" d="" fill="none" stroke="#7a2b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="mouth" d="" fill="none" stroke="#c0675f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 152C74 108 102 74 148 72C146 96 134 114 116 126C104 134 100 150 98 168C92 166 84 162 80 152Z" fill="url(#hairg)"/>
+          <path d="M220 152C226 108 198 74 152 72C154 96 166 114 184 126C196 134 200 150 202 168C208 166 216 162 220 152Z" fill="url(#hairg)"/>
+          <path d="M144 80C138 98 126 108 114 114M156 80C162 98 174 108 186 114M100 100C94 116 92 134 94 150M200 100C206 116 208 134 206 150" stroke="#4a4556" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+          <path d="M140 84c-2 12-8 20-14 26c-2 2 0 4 2 3c8-4 14-14 16-27z" fill="#17151c" opacity=".75"/>
+          <path d="M160 84c2 12 8 20 14 26c2 2 0 4-2 3c-8-4-14-14-16-27z" fill="#17151c" opacity=".75"/>
+          <path d="M96 70C112 52 140 46 160 48" stroke="#5b5568" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
         </g>
-        <g id="bubble" transform="translate(226 58)">
+        </g>
+        <g id="bubble" transform="translate(240 44)">
           <g id="bst" stroke="#fff" stroke-width="4"><circle r="24"/><circle cx="-24" cy="6" r="15"/><circle cx="24" cy="8" r="16"/><circle cx="-10" cy="-18" r="14"/><circle cx="14" cy="-18" r="14"/><circle cx="-6" cy="22" r="14"/><circle cx="-34" cy="38" r="6"/><circle cx="-44" cy="52" r="3.5"/></g>
           <g id="bfl" fill="#fff"><circle r="24"/><circle cx="-24" cy="6" r="15"/><circle cx="24" cy="8" r="16"/><circle cx="-10" cy="-18" r="14"/><circle cx="14" cy="-18" r="14"/><circle cx="-6" cy="22" r="14"/></g>
           <text id="letter" x="0" y="13" text-anchor="middle" font-size="38" font-weight="800" font-family="system-ui,-apple-system,Arial,sans-serif" fill="#111">А</text>
@@ -87,16 +105,16 @@ const names=['Фу','Ровно','Симпатия','Влюблён','Одерж
 const descs=['Брезгливость, прищуренный взгляд, отшатывается назад','Спокоен, собран и эмоционально ровен','Тёплые чувства, румянец и блеск в глазах','Головокружение, мечтательный взгляд, сердечки вокруг','Немигающий взгляд, мания, глаза повсюду'];
 // keyframes at v = 0, 25, 50, 75, 100
 const K={
- ry:[6,13,12,11,15], rx:[15,15,15,15,17], pup:[3.2,5,6.5,8,9],
+ ry:[5,10,9.5,9.5,12], rx:[15,15,15,15,16.5], pup:[3.2,5,6,7.5,8.5],
  browA:[16,0,-5,-8,18], browY:[8,0,-4,-6,-2],
- mouth:[-9,0,7,11,12], mw:[11,10,13,17,24], open:[0,0,0,.25,1],
+ mouth:[-9,0,7,11,12], mw:[10,9,12,15,22], open:[0,0,0,.25,1],
  blush:[0,.12,.6,.95,1], heart:[0,0,0,1,0], redeye:[0,0,0,0,1],
  bpm:[84,70,94,128,174], tilt:[-5,0,1,2,3], dx:[-10,0,0,0,0], stink:[1,0,0,0,0], eyes:[0,0,0,0,1]
 };
 const C={
  bg:['#16210f','#10131a','#26101e','#36102a','#2b0509'],
  acc:['#9be22b','#e8ecf4','#ff7aae','#ff4d8d','#ff2a2a'],
- iris:['#8a9a3a','#5d86b3','#d6336c','#e8245f','#ff1a1a'],
+ iris:['#6e7a30','#4a3226','#7b3347','#c2255c','#ff1a1a'],
  bub:['#cfe98a','#ffffff','#ffd0e2','#ffd0e2','#3a0508'],
  bst:['#9be22b','#ffffff','#ff7aae','#ff4d8d','#ff2a2a'],
  let:['#16210f','#111111','#c2185b','#c2185b','#ff3b3b']
@@ -113,9 +131,12 @@ function buildEye(g,cx){
   const cp=mk('g',{'clip-path':`url(#${cx<150?'cl':'cr'})`},g);
   o.ir=mk('circle',{cx,cy:152,r:10,fill:'#5d86b3'},cp);
   o.pu=mk('circle',{cx,cy:152,r:5,fill:'#10131a'},cp);
-  o.hl=mk('circle',{cx:cx-3,cy:148,r:2.6,fill:'#fff'},cp);
+  o.hl=mk('circle',{cx:cx-3.5,cy:148.5,r:3,fill:'#fff'},cp);
   o.hr=mk('path',{d:hp,transform:`translate(${cx} 152) scale(1.9)`,fill:'#ff2f6d',opacity:0},g);
-  o.lid=mk('path',{d:'',stroke:'#0c0e15','stroke-width':3.2,fill:'none','stroke-linecap':'round'},g);
+  o.lid=mk('path',{d:'',stroke:'#14121a','stroke-width':3.6,fill:'none','stroke-linecap':'round'},g);
+  o.cr=mk('path',{d:'',stroke:'#b9805f','stroke-width':1.5,fill:'none','stroke-linecap':'round',opacity:.5},g);
+  o.wg=mk('path',{d:'',stroke:'#14121a','stroke-width':3,fill:'none','stroke-linecap':'round'},g);
+  o.h2=mk('circle',{cx:cx+4,cy:155,r:1.4,fill:'#fff',opacity:.8},cp);
   o.cx=cx;return o;
 }
 const eL=buildEye($('eyeL'),118),eR=buildEye($('eyeR'),182);
@@ -142,28 +163,32 @@ function render(val){
   const idx=Math.round(v/25);
   document.documentElement.style.setProperty('--bg',at(C.bg,v));
   document.documentElement.style.setProperty('--acc',at(C.acc,v));
-  const ry=g('ry'),rx=g('rx'),pup=g('pup'),ir=Math.min(ry*.85,10.5);
+  const ry=g('ry'),rx=g('rx'),pup=g('pup'),ir=Math.min(ry*.95,10.5);
   const iris=at(C.iris,v),red=g('redeye'),hrt=g('heart');
   for(const e of [eL,eR]){
     for(const c of [e.sc]){c.setAttribute('ry',ry);c.setAttribute('rx',rx);c.setAttribute('fill',mix('#ffffff','#ffd9d9',red))}
     e.ir.setAttribute('r',ir);e.ir.setAttribute('fill',iris);
-    e.pu.setAttribute('r',pup*ir/10);e.pu.setAttribute('fill',red>.5?'#2a0000':'#10131a');
+    e.pu.setAttribute('r',pup*ir/10);e.pu.setAttribute('fill',red>.5?'#2a0000':'#0d0a0c');
     e.pu.style.opacity=1-hrt;e.ir.style.opacity=1-hrt*.4;e.hl.style.opacity=1-hrt;
     e.hr.setAttribute('opacity',hrt);
     e.lid.setAttribute('d',`M${e.cx-rx} 152A${rx} ${ry} 0 0 1 ${e.cx+rx} 152`);
     e.lid.setAttribute('transform','translate(0 '+(v<12?4:0)+')');
+    const sg=e.cx<150?-1:1;
+    e.cr.setAttribute('d',`M${e.cx-rx+2} ${152-ry-2}Q${e.cx} ${152-ry-6.5} ${e.cx+rx-2} ${152-ry-2}`);
+    e.wg.setAttribute('d',`M${e.cx+sg*rx} 152l${sg*5} -3.2`);
+    e.h2.style.opacity=1-hrt;
   }
   $('cle').setAttribute('ry',ry);$('cre').setAttribute('ry',ry);$('cle').setAttribute('rx',rx);$('cre').setAttribute('rx',rx);
   // glow on red eyes
   $('eyeL').style.filter=$('eyeR').style.filter=red>.3?`drop-shadow(0 0 ${red*7}px #ff2a2a)`:'none';
   // brows
   const ba=g('browA'),by=g('browY');
-  $('bwl').setAttribute('transform',`translate(118 ${122+by}) rotate(${ba})`);
-  $('bwr').setAttribute('transform',`translate(182 ${122+by}) rotate(${-ba})`);
+  $('bwl').setAttribute('transform',`translate(118 ${127+by}) rotate(${ba})`);
+  $('bwr').setAttribute('transform',`translate(182 ${127+by}) rotate(${-ba})`);
   // blush
   $('bl').setAttribute('opacity',g('blush'));$('br').setAttribute('opacity',g('blush'));
   // mouth
-  const m=g('mouth'),w=g('mw'),op=g('open'),y=192;
+  const m=g('mouth'),w=g('mw'),op=g('open'),y=198;
   const mp=document.getElementById('mouth'),tp=$('teeth');
   if(op>.02){
     const d=op*26;
